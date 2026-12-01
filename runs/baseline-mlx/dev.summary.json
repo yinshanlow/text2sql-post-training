@@ -1,0 +1,36 @@
+{
+  "split": "dev",
+  "n": 1034,
+  "execution_accuracy": 0.5687,
+  "correct": 588,
+  "ran_but_wrong": 258,
+  "failed_to_run": 188,
+  "by_hardness": {
+    "easy": {
+      "n": 248,
+      "accuracy": 0.75
+    },
+    "medium": {
+      "n": 446,
+      "accuracy": 0.5717
+    },
+    "hard": {
+      "n": 174,
+      "accuracy": 0.4655
+    },
+    "extra": {
+      "n": 166,
+      "accuracy": 0.3976
+    }
+  },
+  "outcomes": {
+    "ran": 846,
+    "no_such_column": 167,
+    "other_error": 8,
+    "ambiguous_column": 8,
+    "no_such_table": 3,
+    "syntax_error": 1,
+    "timeout": 1
+  },
+  "predictions": "runs/baseline-mlx/dev.jsonl"
+}

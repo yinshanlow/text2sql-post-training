@@ -128,3 +128,19 @@ def test_schema_prompt_has_tables_and_rows():
     ex = load_split("dev")[0]
     text = schema_prompt(str(SPIDER_DIR / "database" / ex.db_id / f"{ex.db_id}.sqlite"))
     assert "CREATE TABLE" in text and "-- Example rows from" in text
+
+
+# --- compare -------------------------------------------------------------
+
+def test_paired_bootstrap_identical_runs_give_zero():
+    from text2sql.compare import paired_bootstrap
+    runs = [True, False, True, True]
+    assert paired_bootstrap(runs, runs) == (0.0, 0.0, 0.0)
+
+
+def test_paired_bootstrap_clear_improvement_excludes_zero():
+    from text2sql.compare import paired_bootstrap
+    before = [False] * 50 + [True] * 50
+    after = [True] * 100
+    diff, lo, hi = paired_bootstrap(before, after)
+    assert diff == 0.5 and lo > 0
