@@ -1,0 +1,13 @@
+# Data and models are downloaded, never committed
+data/
+models/
+*.safetensors
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store
